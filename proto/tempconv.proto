@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package tempconv;
+
+option go_package = "tempconv-backend/proto";
+
+// TempConverter service provides methods for temperature conversion between
+// Celsius, Fahrenheit, and Kelvin.
+service TempConverter {
+  // Converts Celsius to Fahrenheit
+  rpc CelsiusToFahrenheit (TemperatureRequest) returns (TemperatureResponse);
+  
+  // Converts Fahrenheit to Celsius
+  rpc FahrenheitToCelsius (TemperatureRequest) returns (TemperatureResponse);
+  
+  // Converts Celsius to Kelvin
+  rpc CelsiusToKelvin (TemperatureRequest) returns (TemperatureResponse);
+  
+  // Converts Kelvin to Celsius
+  rpc KelvinToCelsius (TemperatureRequest) returns (TemperatureResponse);
+  
+  // Converts Fahrenheit to Kelvin
+  rpc FahrenheitToKelvin (TemperatureRequest) returns (TemperatureResponse);
+  
+  // Converts Kelvin to Fahrenheit
+  rpc KelvinToFahrenheit (TemperatureRequest) returns (TemperatureResponse);
+
+  // Health check method for Kubernetes liveness and readiness probes
+  rpc Check (HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+// Request message containing the temperature value to convert
+message TemperatureRequest {
+  double value = 1;
+}
+
+// Response message containing the converted temperature value
+message TemperatureResponse {
+  double value = 1;
+}
+
+// Request for health check
+message HealthCheckRequest {
+  string service = 1;
+}
+
+// Response for health check
+message HealthCheckResponse {
+  enum ServingStatus {
+    UNKNOWN = 0;
+    SERVING = 1;
+    NOT_SERVING = 2;
+  }
+  ServingStatus status = 1;
+}
